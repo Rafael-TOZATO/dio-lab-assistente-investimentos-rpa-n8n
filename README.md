@@ -1,37 +1,28 @@
 <p align="center">
-  <img
-    src="./cover_840x560.gif"
-    alt="Assistente de Investimentos com RPA e IA Generativa"
-    width="100%"
-  >
+  <img src="./cover_840x560.gif" alt="Assistente de Investimentos com RPA e IA Generativa" title="Assistente de Investimentos com RPA e IA Generativa" width="100%">
 </p>
 
 <h1 align="center">Assistente de Investimentos com RPA e IA Generativa</h1>
 
 <p align="center">
   <a href="https://www.python.org/">
-    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python 3.10+">
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
   </a>
   <a href="https://n8n.io/">
-    <img src="https://img.shields.io/badge/n8n-orchestration-EA4B71?style=for-the-badge&amp;logo=n8n&amp;logoColor=white" alt="Orquestração n8n">
-  </a>
-  <a href="https://platform.openai.com/docs/">
-    <img src="https://img.shields.io/badge/OpenAI-GPT--4%20(opcional)-412991?style=for-the-badge&amp;logo=openai&amp;logoColor=white" alt="OpenAI GPT-4 opcional, não configurado no workflow atual">
+    <img src="https://img.shields.io/badge/n8n-RPA%20%26%20Orquestra%C3%A7%C3%A3o-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n RPA e Orquestração">
   </a>
   <a href="https://ai.google.dev/">
-    <img src="https://img.shields.io/badge/Google-Gemini%201.5%20Flash-8E75B2?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=white" alt="Google Gemini 1.5 Flash">
+    <img src="https://img.shields.io/badge/Gemini-IA%20Generativa-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini IA Generativa">
   </a>
   <a href="https://jupyter.org/">
-    <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&amp;logo=jupyter&amp;logoColor=white" alt="Jupyter Notebook">
-  </a>
-  <a href="https://opensource.org/licenses/MIT">
-    <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="Licença MIT, conforme declaração do projeto">
+    <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter Notebook">
   </a>
   <a href="https://codeql.github.com/">
-    <img src="https://img.shields.io/badge/CodeQL-security%20analysis-0F80C1?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="CodeQL — análise de segurança">
+    <img src="https://img.shields.io/badge/CodeQL-Security-0F80C1?style=for-the-badge&logo=github&logoColor=white" alt="CodeQL Security">
   </a>
-  <img src="https://img.shields.io/badge/Quality-ISO%209001-0078D4?style=for-the-badge" alt="Referência de qualidade ISO 9001">
-  <img src="https://img.shields.io/badge/Lean%20Six%20Sigma-Green%20Belt-6A1B9A?style=for-the-badge" alt="Lean Six Sigma Green Belt">
+  <a href="https://opensource.org/licenses/MIT">
+    <img src="https://img.shields.io/badge/Licen%C3%A7a-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="Licença MIT">
+  </a>
 </p>
 
 ## Sobre o Projeto
