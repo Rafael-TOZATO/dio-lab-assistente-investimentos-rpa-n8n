@@ -18,7 +18,7 @@ Esta skill é uma automação técnica demonstrativa. Não é consultoria financ
 - Fonte HTML sob autorização do operador. A fixture em `docs/index.html` contém apenas dados fictícios.
 
 ## Variáveis de ambiente
-Copie `.env.example` para configuração local protegida e defina `SOURCE_URL` e `N8N_WEBHOOK_URL`. Credenciais Gemini ficam no cofre de credenciais do n8n, nunca no arquivo de ambiente do repositório.
+Copie `.env.example` para configuração local protegida. Para fonte externa, defina `SOURCE_URL` com uma URL que você possua ou esteja autorizado a processar; a fixture sintética local pode ser usada sem fonte externa. Defina `N8N_WEBHOOK_URL` somente para envio real. Credenciais Gemini ficam no cofre de credenciais do n8n, nunca no arquivo de ambiente do repositório.
 
 ## Fluxo operacional
 1. Confirmar que a fonte e os dados estão autorizados e são fictícios ou devidamente anonimizados.
