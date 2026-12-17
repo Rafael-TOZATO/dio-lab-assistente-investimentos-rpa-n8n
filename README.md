@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner-skill.gif" width="100%" alt="Finance Workflow Skill — Python, Webhook, n8n e Gemini">
+  <img src="./assets/cover-preview.png" width="100%" alt="Finance Workflow Skill — Python, Webhook, n8n e Gemini">
 </p>
 
 # Finance Workflow Skill — Automação de Atendimento Financeiro Demonstrativo
