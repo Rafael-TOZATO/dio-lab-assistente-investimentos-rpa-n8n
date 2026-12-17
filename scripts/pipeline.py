@@ -60,8 +60,12 @@ def fetch_customers(source: str, timeout: float = 15) -> list[dict[str, Any]]:
 
 def post_webhook(url: str, payload: dict[str, Any], timeout: float=20,
                  retries: int=3, backoff: float=1.0) -> requests.Response:
-    if not url.startswith(("https://","http://localhost","http://127.0.0.1")):
-        raise ValueError("Webhook deve usar HTTPS ou localhost")
+    from urllib.parse import urlparse
+    parsed = urlparse(url)
+    if parsed.scheme not in {"https", "http"} or not parsed.hostname:
+        raise ValueError("Webhook inválido: informe URL HTTP(S) completa")
+    if parsed.scheme == "http" and parsed.hostname not in {"localhost", "127.0.0.1", "::1"}:
+        raise ValueError("Webhooks externos devem usar HTTPS")
     headers={"Content-Type":"application/json","Idempotency-Key":str(uuid.uuid5(
         uuid.NAMESPACE_URL, json.dumps(payload,sort_keys=True,ensure_ascii=False)))}
     last=None
