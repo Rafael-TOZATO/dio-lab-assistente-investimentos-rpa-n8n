@@ -8,7 +8,7 @@ from typing import Any
 import requests
 from bs4 import BeautifulSoup
 
-DEFAULT_SOURCE = "https://digitalinnovationone.github.io/dio-lab-assistente-investimentos-rpa-n8n/"
+DEFAULT_SOURCE = ""
 ALLOWED_PROFILES = {"conservador", "moderado", "arrojado"}
 
 def parse_brl(value: str) -> str:
@@ -92,6 +92,8 @@ def main() -> int:
     args=p.parse_args()
     try:
         html=args.input_html.read_text(encoding="utf-8") if args.input_html else None
+        if html is None and not args.source:
+            raise ValueError("Defina SOURCE_URL/--source com uma fonte autorizada ou use --input-html")
         customers=extract_customers(html) if html is not None else fetch_customers(args.source,args.timeout)
         payload=build_payload(customers,args.source if not args.input_html else str(args.input_html))
         if args.dry_run:
