@@ -1,0 +1,21 @@
+{
+  "name": "Finance Workflow Skill - Gemini",
+  "nodes": [
+    {"parameters":{"httpMethod":"POST","path":"customers","responseMode":"responseNode","options":{}},"id":"a1000000-0000-4000-8000-000000000001","name":"Webhook","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[-600,0],"webhookId":"finance-workflow-skill"},
+    {"parameters":{"jsCode":"const body = $json.body ?? $json; if (body.schema_version !== '1.0' || !Array.isArray(body.customers) || body.customers.length === 0) { throw new Error('Payload schema inválido'); } return body.customers.map((c) => ({json:{...c, schema_version:body.schema_version}}));"},"id":"a1000000-0000-4000-8000-000000000002","name":"Validate and Split","type":"n8n-nodes-base.code","typeVersion":2,"position":[-360,0]},
+    {"parameters":{"promptType":"define","text":"=Registro demonstrativo: nome={{ $json.nome }}, saldo_brl={{ $json.saldo_brl }}, perfil={{ $json.perfil }}. Gere uma mensagem informativa em português, sem aconselhamento financeiro, sem citar produto ou rentabilidade não fornecida.","options":{"systemMessage":"Você é um gerador de mensagens informativas para dados financeiros demonstrativos. Não recomende investimentos, não faça previsões e não invente produtos, taxas, rentabilidades ou garantias. Informe que os dados são demonstrativos e que decisões reais exigem avaliação independente por profissional habilitado."}},"id":"a1000000-0000-4000-8000-000000000003","name":"Gemini AI Agent","type":"@n8n/n8n-nodes-langchain.agent","typeVersion":1.7,"position":[-100,0]},
+    {"parameters":{"modelName":"models/gemini-1.5-flash"},"id":"a1000000-0000-4000-8000-000000000004","name":"Google Gemini Chat Model","type":"@n8n/n8n-nodes-langchain.lmChatGoogleGemini","typeVersion":1,"position":[-100,220]},
+    {"parameters":{"jsCode":"const items = $input.all(); return [{json:{status:'processed',count:items.length,messages:items.map((i)=>({message:i.json.output ?? i.json.text ?? ''})),disclaimer:'Conteúdo demonstrativo; não constitui recomendação de investimento.'}}];"},"id":"a1000000-0000-4000-8000-000000000005","name":"Aggregate Responses","type":"n8n-nodes-base.code","typeVersion":2,"position":[180,0]},
+    {"parameters":{"respondWith":"json","responseBody":"={{ $json }}","options":{}},"id":"a1000000-0000-4000-8000-000000000006","name":"Respond to Webhook","type":"n8n-nodes-base.respondToWebhook","typeVersion":1,"position":[420,0]}
+  ],
+  "connections":{
+    "Webhook":{"main":[[{"node":"Validate and Split","type":"main","index":0}]]},
+    "Validate and Split":{"main":[[{"node":"Gemini AI Agent","type":"main","index":0}]]},
+    "Google Gemini Chat Model":{"ai_languageModel":[[{"node":"Gemini AI Agent","type":"ai_languageModel","index":0}]]},
+    "Gemini AI Agent":{"main":[[{"node":"Aggregate Responses","type":"main","index":0}]]},
+    "Aggregate Responses":{"main":[[{"node":"Respond to Webhook","type":"main","index":0}]]}
+  },
+  "active":false,
+  "settings":{"executionOrder":"v1"},
+  "meta":{"templateCredsSetupCompleted":false}
+}
