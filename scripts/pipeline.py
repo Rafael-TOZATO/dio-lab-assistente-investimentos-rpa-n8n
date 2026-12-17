@@ -8,7 +8,7 @@ from typing import Any
 import requests
 from bs4 import BeautifulSoup
 
-DEFAULT_SOURCE = "https://digitalinnovationone.github.io/dio-lab-assistente-investimentos-rpa-n8n/"
+DEFAULT_SOURCE = os.getenv("SOURCE_URL")
 ALLOWED_PROFILES = {"conservador", "moderado", "arrojado"}
 
 def parse_brl(value: str) -> str:
@@ -83,7 +83,7 @@ def post_webhook(url: str, payload: dict[str, Any], timeout: float=20,
 
 def main() -> int:
     p=argparse.ArgumentParser(description="Extrai dados de demonstração e envia ao webhook n8n.")
-    p.add_argument("--source",default=os.getenv("SOURCE_URL",DEFAULT_SOURCE))
+    p.add_argument("--source",default=DEFAULT_SOURCE)
     p.add_argument("--webhook",default=os.getenv("N8N_WEBHOOK_URL"))
     p.add_argument("--dry-run",action="store_true",help="Não envia requisição; imprime payload.")
     p.add_argument("--input-html",type=Path,help="HTML local para simulação offline.")
@@ -92,7 +92,7 @@ def main() -> int:
     args=p.parse_args()
     try:
         html=args.input_html.read_text(encoding="utf-8") if args.input_html else None
-        customers=extract_customers(html) if html is not None else fetch_customers(args.source,args.timeout)
+        if html is None and not args.source:\n            raise ValueError("Defina SOURCE_URL/--source ou use --input-html para uma fixture local")\n        customers=extract_customers(html) if html is not None else fetch_customers(args.source,args.timeout)
         payload=build_payload(customers,args.source if not args.input_html else str(args.input_html))
         if args.dry_run:
             print(json.dumps(payload,ensure_ascii=False,indent=2)); return 0
